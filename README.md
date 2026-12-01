@@ -1,6 +1,6 @@
 # Box22 — Pintura e Estética Automotiva
 
-Site institucional em português do Brasil, com Next.js App Router, React, TypeScript e Tailwind CSS. Layout em carvão e grafite, fotografias de apoio e contato por WhatsApp. Exportação estática, sem backend, banco de dados ou coleta de dados em servidor próprio.
+Site institucional em português do Brasil, com Next.js App Router, React, TypeScript e Tailwind CSS. Layout em preto e verde neon, tipografia condensada, recortes gráficos inspirados nas referências e contato por WhatsApp. Exportação estática, sem backend, banco de dados ou coleta de dados em servidor próprio.
 
 ## Desenvolvimento
 
@@ -30,11 +30,12 @@ As informações editáveis ficam em **`src/content/site.ts`**:
 - `site.defaultMessage`: mensagem inicial dos links diretos.
 - `site.instagram`: perfil oficial informado no briefing.
 - `site.logo`: caminho do arquivo original, por exemplo `/images/box22-logo.svg`. A versão atual utiliza o nome da empresa em texto como identificação provisória; não contém uma reprodução do logotipo original.
-- `site.hero`: imagens principal e mobile, descrição e indicação de imagem ilustrativa. Substitua ambas as versões ao adicionar material oficial.
+- `site.hero`: foto do McLaren no estúdio, obtida do perfil público da Box22 no Google Maps a pedido do usuário. O arquivo WebP é local e a origem é informada no site.
 - `services`: somente os serviços confirmados, com imagem, descrição e texto alternativo. Ao incluir fotos reais aprovadas, altere `imageIsIllustrative` para `false` e revise os textos alternativos.
 - `works`: fotos reais autorizadas. Somente itens com `approved: true` aparecem. A galeria habilita filtros quando há trabalhos em mais de uma categoria e permite ampliar as fotos com teclado e fechamento por Escape.
 - `testimonials`: avaliações reais autorizadas. A seção aparece somente quando há avaliações aprovadas; não são usados clientes, notas ou depoimentos fictícios.
-- `site.address`, `city`, `state`, `regionServed`, `openingHours`: campos intencionalmente vazios, aguardando confirmação. Não foi deduzida uma localização a partir do DDD.
+- `site.address`, `city`, `state`, `regionServed`: localização conferida no perfil do Google Maps em 01/12/2026. `openingHours` continua vazio: não foi inferida a semana completa a partir do horário exibido para um único dia.
+- `site.maps` e `site.google`: link da empresa, nota pública 4,9/5, data da consulta e origem/data da fotografia. A nota é estática e precisa de nova consulta para atualização; não existe integração automática com a API do Google.
 
 Os arquivos de imagem ficam em `public/images/`. Prefira WebP ou AVIF, com dimensões adequadas. O banner social é `public/images/social.webp`; substitua-o junto com as imagens de apoio quando houver material oficial.
 
@@ -55,17 +56,21 @@ O formulário reúne nome opcional, veículo, serviço e detalhes opcionais em u
 
 ## Identidade e informações pendentes
 
-O Instagram exigiu login durante a consulta; não foi possível obter o logotipo ou as fotos originais. As imagens de apoio estão identificadas no site como **ilustrativas**, e não aparecem como trabalhos da Box22. A seção de trabalhos leva ao Instagram enquanto a coleção de fotos aprovadas estiver vazia.
+O Instagram exigiu login durante a consulta inicial; o logotipo original permanece pendente. As duas fotografias dos serviços continuam identificadas como **ilustrativas**. O destaque principal e a galeria usam a foto real do estúdio acessível no Google Maps.
+
+O Google Maps disponibilizou uma foto do estúdio, datada de setembro de 2021, e a nota 4,9. A visualização limitada não disponibilizou textos, autores ou quantidade de avaliações. A seção de confiança apresenta a nota consultada e o link para ler as avaliações no Maps. `testimonials` permanece vazio até que seja possível verificar os depoimentos reais. Nenhum depoimento foi criado.
 
 As credenciais **Certificado GYEON®** e **Aplicador autorizado 3M** foram fornecidas no briefing. Nenhuma durabilidade, especificação de produto, garantia, preço ou serviço adicional foi incluído. Os nomes GYEON e 3M são apresentados em texto, sem arquivos de marcas reconstruídos.
 
 ## SEO e acessibilidade
 
-Título, descrição, canonical, Open Graph, Twitter Card, sitemap, robots, idioma pt-BR e dados estruturados estão configurados. Enquanto endereço e município não forem confirmados, os dados estruturados usam `Organization`. Quando ambos forem preenchidos, passam a incluir `AutomotiveBusiness` e endereço. `regionServed` alimenta a área atendida. O título e a descrição podem ser ajustados em `src/app/layout.tsx` com a região confirmada.
+Título, descrição, canonical, Open Graph, Twitter Card, sitemap, robots, idioma pt-BR e dados estruturados estão configurados. Com endereço e município conferidos no Maps, os dados estruturados usam `AutomotiveBusiness` e incluem o endereço. `regionServed` alimenta a área atendida. O título e a descrição podem ser ajustados em `src/app/layout.tsx` com a região confirmada.
 
 O site inclui navegação por teclado, link para pular ao conteúdo, foco visível, labels no formulário, menus com estado acessível, textos alternativos, suporte à redução de movimento e contraste verificado com axe. Os testes automáticos não substituem uma auditoria manual completa.
 
 ## Fotografias e fontes
+
+Foto real do McLaren: [perfil da Box22 no Google Maps](https://www.google.com/maps?cid=10612548424117371164&hl=pt-BR), consultado em 01/12/2026; foto exibida no perfil como setembro de 2021. Arquivo local: `public/images/box22-mclaren.webp`.
 
 Fotografias de apoio do [Unsplash](https://unsplash.com/license):
 

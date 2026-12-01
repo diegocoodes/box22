@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Camera, Check, Instagram, ShieldCheck } from "lucide-react";
+import { Camera, Check, Instagram, MapPin, ShieldCheck } from "lucide-react";
 import { Header } from "@/components/header";
 import { Brand, Eyebrow, WhatsAppLink } from "@/components/ui";
 import { Gallery } from "@/components/gallery";
@@ -34,6 +34,10 @@ function Credentials({ compact = false }: { compact?: boolean }) {
 
 export default function Home() {
   const reviews = testimonials.filter((review) => review.approved);
+  const googleRating = site.google.rating.toLocaleString("pt-BR", {
+    minimumFractionDigits: 1,
+  });
+  const ratingDate = site.google.checkedAt.split("-").reverse().join("/");
   const structuredData = {
     "@context": "https://schema.org",
     "@type": site.address && site.city ? "AutomotiveBusiness" : "Organization",
@@ -41,7 +45,7 @@ export default function Home() {
     url: site.url,
     description: "Pintura e estética automotiva de alto padrão.",
     telephone: site.contacts.map((contact) => `+${contact.phone}`),
-    sameAs: [site.instagram],
+    sameAs: [site.instagram, site.maps],
     ...(site.logo ? { logo: `${site.url}${site.logo}` } : {}),
     ...(site.regionServed ? { areaServed: site.regionServed } : {}),
     ...(site.address && site.city
@@ -65,52 +69,100 @@ export default function Home() {
       <Header />
       <main id="conteudo">
         <section id="inicio" className="hero" aria-labelledby="hero-title">
-          <div className="hero-media">
-            <picture>
-              <source
-                media="(max-width: 700px)"
-                srcSet={site.hero.mobileImage}
-              />
-              <Image
-                src={site.hero.image}
-                alt={site.hero.alt}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 700px) 100vw, 80vw"
-              />
-            </picture>
+          <div className="hero-ghost" aria-hidden="true">
+            22
           </div>
-          <div className="hero-shade" aria-hidden="true" />
-          <div className="container hero-content">
-            <Eyebrow>PINTURA & ESTÉTICA AUTOMOTIVA</Eyebrow>
-            <h1 id="hero-title">
-              O PADRÃO ESTÁ
-              <br />
-              NOS <span>DETALHES.</span>
-            </h1>
-            <p className="hero-subtitle">
-              Pintura e estética automotiva em alto padrão.
-            </p>
-            <p className="hero-description">
-              Cuidado automotivo nos detalhes, com serviços especializados e
-              produtos de marcas reconhecidas.
-            </p>
-            <div className="hero-actions">
-              <WhatsAppLink>Solicitar orçamento</WhatsAppLink>
-              <a className="button button-quiet" href="#trabalhos">
-                Conheça nossos trabalhos
+          <div className="container hero-layout">
+            <div className="hero-content">
+              <Eyebrow>PINTURA & ESTÉTICA AUTOMOTIVA · CUIABÁ</Eyebrow>
+              <h1 id="hero-title">
+                O PADRÃO ESTÁ
+                <br />
+                NOS <span>DETALHES.</span>
+              </h1>
+              <p className="hero-description">
+                Seu carro tem personalidade.
+                <br />
+                Nosso cuidado faz ela brilhar.
+              </p>
+              <div className="hero-actions">
+                <WhatsAppLink>Solicitar orçamento</WhatsAppLink>
+                <a className="hero-work-link" href="#trabalhos">
+                  Explore a Box22
+                </a>
+              </div>
+              <a
+                href={site.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-rating"
+                aria-label={`Nota ${googleRating} de 5 no Google Maps (nova aba)}`}
+              >
+                <span className="google-g" aria-hidden="true">
+                  G
+                </span>
+                <strong>{googleRating}</strong>
+                <span className="stars" aria-hidden="true">
+                  ★★★★★
+                </span>
+                <span>no Google</span>
               </a>
             </div>
+            <div className="hero-visual">
+              <div className="hero-photo">
+                <Image
+                  src={site.hero.image}
+                  alt={site.hero.alt}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 900px) 100vw, 60vw"
+                />
+              </div>
+              <div className="hero-stamp" aria-hidden="true">
+                <span>PAIXÃO PELO</span>
+                <strong>DETALHE</strong>
+                <span>ESSÊNCIA BOX22</span>
+              </div>
+              <span className="photo-label">
+                DENTRO DO NOSSO ESTÚDIO · FOTO GOOGLE MAPS
+              </span>
+              <span className="hero-photo-note">
+                COR. BRILHO. PERSONALIDADE.
+              </span>
+            </div>
           </div>
-          <div className="container hero-bottom">
-            <a className="scroll-cue" href="#servicos">
-              <span aria-hidden="true" />
-              Explore o cuidado Box22
+        </section>
+        <div className="paint-tape" aria-hidden="true">
+          <div>
+            SEU CARRO, SUA IDENTIDADE. <span>✳</span> CUIDADO EM CADA DETALHE.{" "}
+            <span>✳</span> ESSÊNCIA BOX22. <span>✳</span> SEU CARRO, SUA
+            IDENTIDADE. <span>✳</span>
+          </div>
+        </div>
+        <section
+          className="manifesto container"
+          aria-labelledby="manifesto-title"
+        >
+          <Eyebrow>ISSO É BOX22</Eyebrow>
+          <h2 id="manifesto-title">
+            A GENTE NÃO CUIDA
+            <br />
+            SÓ DE CARROS.
+            <br />
+            CUIDA DA SUA <span>PAIXÃO.</span>
+          </h2>
+          <div className="manifesto-side">
+            <span className="drawn-spark" aria-hidden="true">
+              ✳
+            </span>
+            <p>
+              Da pintura ao acabamento, cada detalhe conta. Técnica, atenção e
+              paixão por transformar o cuidado com o seu carro em algo especial.
+            </p>
+            <a className="text-link" href="#sobre">
+              Conheça a nossa essência
             </a>
-            {site.hero.imageIsIllustrative && (
-              <span className="image-disclaimer">Imagem ilustrativa</span>
-            )}
           </div>
         </section>
 
@@ -135,7 +187,11 @@ export default function Home() {
             <div className="section-heading">
               <div>
                 <Eyebrow>NOSSOS SERVIÇOS</Eyebrow>
-                <h2>Seu carro. Nosso cuidado.</h2>
+                <h2>
+                  UM NOVO OLHAR.
+                  <br />
+                  <span>O MESMO CARRO.</span>
+                </h2>
               </div>
               <p>
                 Para quem valoriza cada detalhe.
@@ -183,12 +239,19 @@ export default function Home() {
           <div className="container about-grid">
             <div className="about-image">
               <Image
-                src="/images/detalhe.webp"
-                alt="Perfil de um esportivo vermelho, com destaque para a carroceria. Imagem ilustrativa."
+                src={site.hero.image}
+                alt="McLaren amarelo dentro do estúdio Box22. Foto pública do Google Maps."
                 fill
                 sizes="(max-width: 700px) 100vw, 45vw"
               />
-              <span className="image-disclaimer">Imagem ilustrativa</span>
+              <a
+                className="image-disclaimer"
+                href={site.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Foto: Google Maps · set. 2021
+              </a>
               <span className="about-image-caption">
                 PAIXÃO POR CARROS.
                 <br />
@@ -227,36 +290,101 @@ export default function Home() {
 
         <Gallery />
 
-        {reviews.length > 0 && (
-          <section
-            className="section reviews-section"
-            aria-labelledby="reviews-title"
-          >
-            <div className="container">
-              <Eyebrow>QUEM CONFIA NA BOX22</Eyebrow>
-              <h2 id="reviews-title">Experiências de quem conhece.</h2>
-              <div className="reviews-grid">
-                {reviews.map((review) => (
-                  <figure key={`${review.name}-${review.quote}`}>
-                    <blockquote>{review.quote}</blockquote>
-                    <figcaption>
-                      {review.name}
-                      {review.source && (
-                        <a
-                          href={review.source}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Ver avaliação original
-                        </a>
-                      )}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+        <section
+          id="avaliacoes"
+          className="section reviews-section"
+          aria-labelledby="reviews-title"
+        >
+          <div className="container reviews-layout">
+            <div className="reviews-copy">
+              <Eyebrow>QUEM CONHECE, AVALIA</Eyebrow>
+              <h2 id="reviews-title">
+                O CUIDADO APARECE.
+                <br />
+                <span>A CONFIANÇA TAMBÉM.</span>
+              </h2>
+              <p>
+                Conheça as experiências de quem já passou pela Box22. As
+                avaliações estão no nosso perfil do Google Maps.
+              </p>
+              <a
+                className="button button-outline"
+                href={site.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver avaliações no Google
+              </a>
             </div>
-          </section>
-        )}
+            <a
+              className="google-rating-card"
+              href={site.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Box22: nota ${googleRating} de 5. Ver avaliações no Google Maps (nova aba)}`}
+            >
+              <span className="rating-card-top">
+                <span className="google-g" aria-hidden="true">
+                  G
+                </span>{" "}
+                GOOGLE MAPS
+              </span>
+              <strong>
+                {googleRating}
+                <span>/ 5</span>
+              </strong>
+              <span className="stars" aria-hidden="true">
+                ★★★★★
+              </span>
+              <span className="rating-card-caption">
+                Box22 Pintura e Estética Automotiva
+              </span>
+              <span className="rating-checked">
+                Nota consultada em {ratingDate}
+              </span>
+            </a>
+          </div>
+          {reviews.length > 0 && (
+            <div className="container reviews-grid">
+              {reviews.map((review) => (
+                <figure key={review.name}>
+                  <blockquote>{review.quote}</blockquote>
+                  <figcaption>
+                    {review.name}
+                    <a
+                      href={review.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ver avaliação original
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="location-section" aria-labelledby="location-title">
+          <div className="container location-layout">
+            <MapPin size={34} aria-hidden="true" />
+            <div>
+              <Eyebrow>O SEU PRÓXIMO DESTINO</Eyebrow>
+              <h2 id="location-title">NOS ENCONTRAMOS NA BOX.</h2>
+              <p>
+                {site.address} · {site.city} / {site.state}
+              </p>
+            </div>
+            <a
+              className="button button-outline"
+              href={site.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Como chegar
+            </a>
+          </div>
+        </section>
 
         <section id="contato" className="section contact-section">
           <div className="container contact-grid">

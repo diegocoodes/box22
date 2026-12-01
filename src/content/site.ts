@@ -31,17 +31,24 @@ export const site = {
   instagramHandle: "@box22br",
   /** Add the original logo to public/ and set its path here. No reconstructed logo is used. */
   logo: null as string | null,
-  /** Confirm with the company before filling in local SEO and address fields. */
-  address: null as string | null,
-  city: null as string | null,
-  state: null as string | null,
-  regionServed: null as string | null,
+  address: "Av. Rio Pirain, 335 — Grande Terceiro",
+  city: "Cuiabá",
+  state: "MT",
+  regionServed: "Cuiabá, Mato Grosso",
   openingHours: null as string | null,
+  maps: "https://www.google.com/maps?cid=10612548424117371164&hl=pt-BR",
+  google: {
+    rating: 4.9,
+    checkedAt: "2026-12-01",
+    photoSource:
+      "https://www.google.com/maps?cid=10612548424117371164&hl=pt-BR",
+    photoDate: "setembro de 2021",
+  },
   hero: {
-    image: "/images/hero.webp",
-    mobileImage: "/images/hero-mobile.webp",
-    alt: "Ferrari vermelha com reflexos na pintura, em frente a uma garagem. Imagem ilustrativa.",
-    imageIsIllustrative: true,
+    image: "/images/box22-mclaren.webp",
+    mobileImage: "/images/box22-mclaren.webp",
+    alt: "McLaren amarelo com as portas abertas no estúdio da Box22. Foto pública do perfil da empresa no Google Maps.",
+    imageIsIllustrative: false,
   },
   contacts: [
     { phone: "5565999333110", display: "(65) 99933-3110" },
@@ -72,9 +79,18 @@ export const services: Service[] = [
   },
 ];
 
-// Add confirmed services above. Add authorized original photos and genuine reviews below.
-// Empty collections are intentional: stock photos are never published as Box22 work.
-export const works: Work[] = [];
+// Public Maps photography requested by the user. Keep provenance in site.google.
+// Illustrative service images are never presented as photographs of Box22 work.
+export const works: Work[] = [
+  {
+    id: "mclaren-box22",
+    title: "McLaren no estúdio Box22",
+    category: "estetica",
+    image: "/images/box22-mclaren.webp",
+    alt: "McLaren amarelo no estúdio Box22, com as portas abertas e a marca da empresa na parede. Foto do Google Maps de setembro de 2021.",
+    approved: true,
+  },
+];
 export const testimonials: Testimonial[] = [];
 
 export function whatsappUrl(

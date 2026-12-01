@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Box22 | Pintura e Estética Automotiva de Alto Padrão",
+  title: "Box22 | Pintura e Estética Automotiva em Cuiabá",
   description:
     "Pintura e estética automotiva de alto padrão na Box22. Certificado GYEON® e aplicador autorizado 3M. Fale com a equipe e solicite seu orçamento pelo WhatsApp.",
   alternates: { canonical: "/" },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101214",
+  themeColor: "#090a0d",
 };
 
 export default function RootLayout({

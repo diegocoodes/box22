@@ -56,7 +56,7 @@ test("quote form prepares the entered details for the selected WhatsApp contact"
   );
 });
 
-test("direct contacts, metadata and unpublished-content handling are accurate", async ({
+test("direct contacts, metadata and verified Google Maps content are accurate", async ({
   page,
 }) => {
   await page.goto("/");
@@ -76,14 +76,42 @@ test("direct contacts, metadata and unpublished-content handling are accurate", 
       "Olá! Gostaria de solicitar um orçamento para meu veículo. Posso enviar algumas fotos?",
     );
   }
-  await expect(page.locator(".work-item")).toHaveCount(0);
-  await expect(page.locator(".reviews-section")).toHaveCount(0);
+  await expect(page.locator(".work-item")).toHaveCount(1);
+  await expect(page.locator(".reviews-section")).toHaveCount(1);
+  await expect(page.locator(".reviews-grid figure")).toHaveCount(0);
+  await expect(page.locator(".google-rating-card")).toHaveAccessibleName(
+    /4,9 de 5/,
+  );
   await expect(
     page.getByRole("link", {
-      name: "Ver trabalhos no Instagram",
-      exact: false,
+      name: "Ver avaliações no Google",
+      exact: true,
     }),
-  ).toHaveAttribute("href", "https://www.instagram.com/box22br/");
+  ).toHaveAttribute(
+    "href",
+    "https://www.google.com/maps?cid=10612548424117371164&hl=pt-BR",
+  );
+  await expect(page.locator(".location-layout")).toContainText(
+    "Av. Rio Pirain, 335",
+  );
+});
+
+test("Google Maps photo opens with its description and closes with Escape", async ({
+  page,
+}) => {
+  await page.goto("/#trabalhos");
+  const photo = page.getByRole("button", {
+    name: "Ampliar: McLaren no estúdio Box22",
+  });
+  await photo.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("img")).toHaveAttribute(
+    "alt",
+    /Foto do Google Maps/,
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(photo).toBeFocused();
 });
 
 for (const width of [360, 390, 768, 1024, 1440]) {
@@ -113,9 +141,12 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     const broken = await page
       .locator("img")
       .evaluateAll((images) =>
-          images
-            .filter((image): image is HTMLImageElement => image instanceof HTMLImageElement && !image.naturalWidth)
-            .map((image) => image.src),
+        images
+          .filter(
+            (image): image is HTMLImageElement =>
+              image instanceof HTMLImageElement && !image.naturalWidth,
+          )
+          .map((image) => image.src),
       );
     expect(broken).toEqual([]);
     expect(errors).toEqual([]);

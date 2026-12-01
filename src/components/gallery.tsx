@@ -44,8 +44,8 @@ export function Gallery() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <Eyebrow>TRABALHOS REALIZADOS</Eyebrow>
-            <h2>O cuidado ganha forma.</h2>
+            <Eyebrow>DENTRO DA BOX22</Eyebrow>
+            <h2>O detalhe é a nossa arte.</h2>
           </div>
           <a
             href={site.instagram}
@@ -103,6 +103,16 @@ export function Gallery() {
             </div>
             <p className="sr-only" aria-live="polite">
               {visible.length} trabalhos exibidos
+            </p>
+            <p className="photo-source">
+              Foto pública do perfil da Box22 · {site.google.photoDate}.{" "}
+              <a
+                href={site.google.photoSource}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver no Google Maps
+              </a>
             </p>
           </>
         ) : (
