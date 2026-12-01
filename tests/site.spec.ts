@@ -78,7 +78,14 @@ test("direct contacts, metadata and verified Google Maps content are accurate", 
   }
   await expect(page.locator(".work-item")).toHaveCount(3);
   await expect(page.locator(".reviews-section")).toHaveCount(1);
-  await expect(page.locator(".reviews-grid figure")).toHaveCount(0);
+  await expect(page.locator(".reviews-grid figure")).toHaveCount(4);
+  await expect(page.locator(".reviews-grid")).toContainText("Josemar Silva");
+  await expect(page.locator(".reviews-grid")).toContainText(
+    "Atendimento e serviços de perfeição 👏",
+  );
+  await expect(page.locator(".reviews-grid")).toContainText(
+    "Profissionais devidamente uniformizados e atenciosos.",
+  );
   await expect(page.locator(".google-rating")).toHaveAccessibleName(/4,9 de 5/);
   await expect(
     page.getByRole("link", {

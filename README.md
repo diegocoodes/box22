@@ -4,7 +4,7 @@ Site institucional da Box22 Pintura e Estética Automotiva, em Cuiabá. Desenvol
 
 ## Identidade visual
 
-A página usa a logo circular original da empresa e sua paleta de vermelho, preto e branco. A composição segue a referência fornecida pelo usuário: tipografia central, títulos com escrita de marcador, recortes de papel e galeria fotográfica. Não há glows, contadores, números decorativos ou fotografias genéricas em uso na página.
+A página usa a logo circular original da empresa e sua paleta de vermelho, preto e branco. A composição segue a nova referência fornecida pelo usuário: fundos claros com textura de concreto, tipografia ampla, escrita de marcador e tinta vermelha. As seções alternam composições e superfícies claras e escuras, com galeria assimétrica e formulário claro. Não há glows, contadores, números decorativos ou fotografias genéricas em uso na página.
 
 A logo foi obtida do perfil público [@box22br](https://www.instagram.com/box22br/) e corresponde à imagem enviada pelo usuário. O arquivo original é `public/images/box22-logo.jpg`. Não foi redesenhado.
 
@@ -37,7 +37,7 @@ As informações editáveis estão em `src/content/site.ts`.
 * `site.maps` e `site.google`: origem da nota pública, data da consulta e fotografia do Maps. A nota é estática e exige nova consulta para ser atualizada.
 * `services`: os dois serviços apresentados na página e no formulário.
 * `works`: fotografias reais da empresa, com crédito e fonte por imagem.
-* `testimonials`: permanece vazio. A visualização limitada do Maps não disponibilizou textos de avaliações; não foram criados depoimentos.
+* `testimonials`: quatro depoimentos reais enviados pelo usuário a partir do perfil da Box22 no Google Maps, de Josemar Silva, Vilma Leite, Heber Botelho e Raquel KF. Os textos foram preservados e os nomes exibidos. Os links abrem o perfil da empresa, pois não foram fornecidos links individuais. Não foram atribuídas notas individuais nem datas que não vieram com os comentários.
 
 A nota pública aparece apenas na seção de avaliações. Os números de telefone e do endereço são mantidos por sua utilidade. `openingHours` continua vazio, pois os horários semanais completos não foram confirmados.
 
@@ -53,7 +53,9 @@ Imagens reais encontradas em fontes públicas, utilizadas a pedido do usuário:
 
 As marcas d'água das fotos de reportagem foram preservadas. A galeria apresenta créditos e links para as fontes. As reportagens são históricas; não foram usadas para anunciar preços, duração, garantias ou horários atuais. O relato sobre os irmãos fundadores é baseado na reportagem sobre a abertura da empresa.
 
-Fontes Barlow Condensed, Permanent Marker e Manrope distribuídas pelo Fontsource e hospedadas com o site. Ícones Lucide e ícone vetorial do WhatsApp.
+As texturas e marcas de tinta são recursos vetoriais locais em `concrete.svg`, `paint-loop.svg` e `paint-stroke.svg`.
+
+Fontes Archivo Black, Permanent Marker e Manrope distribuídas pelo Fontsource e hospedadas com o site. Ícones Lucide e ícone vetorial do WhatsApp.
 
 ## Acessibilidade e SEO
 

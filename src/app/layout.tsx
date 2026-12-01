@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/archivo-black/400.css";
 import "@fontsource/permanent-marker/400.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101010",
+  themeColor: "#e9e9e5",
 };
 
 export default function RootLayout({

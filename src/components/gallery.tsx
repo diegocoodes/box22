@@ -32,11 +32,11 @@ export function Gallery() {
       aria-labelledby="works-title"
     >
       <div className="container gallery-heading">
-        <Eyebrow>De perto</Eyebrow>
+        <Eyebrow>É aqui que acontece</Eyebrow>
         <h2 id="works-title">
           DENTRO
           <br />
-          <span>DA BOX.</span>
+          <span>DA OFICINA.</span>
         </h2>
       </div>
       <div className="gallery-band">

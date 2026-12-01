@@ -124,7 +124,35 @@ export const works: Work[] = [
     credit: "Rogério Florentino, Olhar Direto",
   },
 ];
-export const testimonials: Testimonial[] = [];
+// Reviews supplied by the user from the Box22 Google Maps profile.
+// Preserve the submitted wording. Individual star ratings were not supplied.
+export const testimonials: Testimonial[] = [
+  {
+    name: "Josemar Silva",
+    quote: "Excelente profissionais , com serviços de qualidade",
+    source: site.maps,
+    approved: true,
+  },
+  {
+    name: "Vilma Leite",
+    quote: "Atendimento e serviços de perfeição 👏",
+    source: site.maps,
+    approved: true,
+  },
+  {
+    name: "Heber Botelho",
+    quote:
+      "Local com atendimento de primeira. Estrutura muito boa, limpa e organizada. Profissionais devidamente uniformizados e atenciosos. Definitivamente são profissionais.",
+    source: site.maps,
+    approved: true,
+  },
+  {
+    name: "Raquel KF",
+    quote: "Equipe super profissional, vale a pena! Dedicação em cada serviço!",
+    source: site.maps,
+    approved: true,
+  },
+];
 
 export function whatsappUrl(
   phone = site.contacts[0].phone,

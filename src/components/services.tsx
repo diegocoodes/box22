@@ -34,9 +34,9 @@ export function Services() {
         <div className="section-heading">
           <Eyebrow>O que fazemos</Eyebrow>
           <h2 id="services-title">
-            PINTURA
+            COR. BRILHO.
             <br />
-            <span>E ESTÉTICA.</span>
+            <span>ACABAMENTO.</span>
           </h2>
         </div>
         <div className="service-layout">
@@ -44,7 +44,7 @@ export function Services() {
             className="service-tabs"
             role="tablist"
             aria-label="Nossos serviços"
-            aria-orientation="vertical"
+            aria-orientation="horizontal"
           >
             {services.map((item, index) => (
               <button
