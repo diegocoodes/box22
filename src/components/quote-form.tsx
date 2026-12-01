@@ -36,7 +36,7 @@ export function QuoteForm() {
     <form className="quote-form" onSubmit={submit}>
       <div className="form-heading">
         <WhatsAppIcon />
-        <h3>Vamos falar do seu carro?</h3>
+        <h3>Peça seu orçamento</h3>
       </div>
       <p className="form-intro">
         Preencha os detalhes para começar a conversa.
@@ -110,7 +110,7 @@ export function QuoteForm() {
               value={contact.phone}
               defaultChecked={index === 0}
             />
-            <span>{contact.display}</span>
+            <span>{contact.label}</span>
           </label>
         ))}
       </fieldset>

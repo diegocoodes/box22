@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/permanent-marker/400.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
@@ -18,33 +19,34 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: site.fullName,
-    title: "Box22 — O padrão está nos detalhes.",
+    title: "Box22 | Pintura e estética automotiva",
     description:
       "Pintura e estética automotiva de alto padrão. Solicite seu orçamento pelo WhatsApp.",
     url: site.url,
     images: [
       {
-        url: "/images/social.webp",
-        width: 1200,
-        height: 630,
-        alt: "Box22 — Pintura e Estética Automotiva. Fotografia ilustrativa.",
+        url: "/images/box22-mclaren.webp",
+        width: 1440,
+        height: 811,
+        alt: "McLaren no estúdio Box22",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Box22 | Pintura e Estética Automotiva",
-    description: "O padrão está nos detalhes. Fale com a equipe pelo WhatsApp.",
-    images: ["/images/social.webp"],
+    description:
+      "Pintura e estética automotiva em Cuiabá. Fale com a equipe pelo WhatsApp.",
+    images: ["/images/box22-mclaren.webp"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/images/box22-logo.jpg" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090a0d",
+  themeColor: "#101010",
 };
 
 export default function RootLayout({

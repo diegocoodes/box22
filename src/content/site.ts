@@ -15,6 +15,8 @@ export type Work = {
   alt: string;
   /** Publish only company-approved photos of actual Box22 work. */
   approved: boolean;
+  source?: string;
+  credit?: string;
 };
 export type Testimonial = {
   name: string;
@@ -29,9 +31,8 @@ export const site = {
   url: "https://box22-estetica-automotiva.diegoosilv12.chatgpt.site",
   instagram: "https://www.instagram.com/box22br/",
   instagramHandle: "@box22br",
-  /** Add the original logo to public/ and set its path here. No reconstructed logo is used. */
-  logo: null as string | null,
-  address: "Av. Rio Pirain, 335 — Grande Terceiro",
+  logo: "/images/box22-logo.jpg",
+  address: "Av. Rio Pirain, 335, Grande Terceiro",
   city: "Cuiabá",
   state: "MT",
   regionServed: "Cuiabá, Mato Grosso",
@@ -51,8 +52,16 @@ export const site = {
     imageIsIllustrative: false,
   },
   contacts: [
-    { phone: "5565999333110", display: "(65) 99933-3110" },
-    { phone: "5565993565910", display: "(65) 99356-5910" },
+    {
+      phone: "5565999333110",
+      display: "(65) 99933 3110",
+      label: "Contato principal",
+    },
+    {
+      phone: "5565993565910",
+      display: "(65) 99356 5910",
+      label: "Outro contato",
+    },
   ],
   defaultMessage:
     "Olá! Gostaria de solicitar um orçamento para meu veículo. Posso enviar algumas fotos?",
@@ -63,19 +72,19 @@ export const services: Service[] = [
     id: "pintura",
     title: "Pintura automotiva",
     description:
-      "Cuidado com a cor, atenção ao acabamento. Converse com a Box22 sobre a pintura do seu veículo e receba um orçamento para o que você precisa.",
-    image: "/images/pintura.webp",
-    alt: "Porsche preto visto de trás, com reflexos na carroceria. Imagem ilustrativa de pintura automotiva.",
-    imageIsIllustrative: true,
+      "Riscos, marcas e reparos na pintura merecem uma avaliação de perto. Envie fotos do seu carro e converse com a nossa equipe sobre o acabamento que ele precisa.",
+    image: "/images/box22-mclaren.webp",
+    alt: "McLaren amarelo fotografado dentro da Box22.",
+    imageIsIllustrative: false,
   },
   {
     id: "estetica",
     title: "Estética automotiva",
     description:
-      "A atenção que o seu carro merece, em cada detalhe. Conte para a nossa equipe o que você deseja e conheça os cuidados disponíveis para o seu veículo.",
-    image: "/images/estetica.webp",
-    alt: "Profissional cuidando da parte frontal de um veículo preto. Imagem ilustrativa de estética automotiva.",
-    imageIsIllustrative: true,
+      "O cuidado continua onde nem sempre se olha. No interior, na carroceria e nos acabamentos, a atenção é a mesma. Fale com a equipe para encontrar o cuidado certo para o seu carro.",
+    image: "/images/box22-estudio.webp",
+    alt: "Limpeza com pincel no painel de um Mercedes na Box22. Foto de Rogério Florentino para o Olhar Direto.",
+    imageIsIllustrative: false,
   },
 ];
 
@@ -89,6 +98,30 @@ export const works: Work[] = [
     image: "/images/box22-mclaren.webp",
     alt: "McLaren amarelo no estúdio Box22, com as portas abertas e a marca da empresa na parede. Foto do Google Maps de setembro de 2021.",
     approved: true,
+    source: site.maps,
+    credit: "Google Maps",
+  },
+  {
+    id: "estudio-box22",
+    title: "Dentro do estúdio",
+    category: "pintura",
+    image: "/images/box22-cuidado.webp",
+    alt: "Veículos esportivos no estúdio da Box22. Foto de Rogério Florentino para o Olhar Direto.",
+    approved: true,
+    source:
+      "https://www.olhardireto.com.br/conceito/noticias/estetica-automotiva-inova-com-pelicula-auto-regenerativa-para-proteger-lataria",
+    credit: "Rogério Florentino, Olhar Direto",
+  },
+  {
+    id: "interior-box22",
+    title: "Cuidado por dentro",
+    category: "estetica",
+    image: "/images/box22-estudio.webp",
+    alt: "Limpeza detalhada do painel de um Mercedes na Box22. Foto de Rogério Florentino para o Olhar Direto.",
+    approved: true,
+    source:
+      "https://www.olhardireto.com.br/conceito/noticias/lava-jato-premium-oferece-estacionamento-para-barcos-vitrificacao-e-mais-em-cuiaba",
+    credit: "Rogério Florentino, Olhar Direto",
   },
 ];
 export const testimonials: Testimonial[] = [];

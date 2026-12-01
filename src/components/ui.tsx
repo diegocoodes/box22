@@ -27,13 +27,13 @@ export function Brand({ footer = false }: { footer?: boolean }) {
     <a
       href="#inicio"
       className={`brand${footer ? " brand-footer" : ""}`}
-      aria-label="Box22 — início"
+      aria-label="Box22 início"
     >
       {site.logo ? (
         <Image
           src={site.logo}
-          width={152}
-          height={54}
+          width={88}
+          height={88}
           alt="Box22 Pintura e Estética Automotiva"
         />
       ) : (

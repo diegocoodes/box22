@@ -39,7 +39,7 @@ test("quote form prepares the entered details for the selected WhatsApp contact"
   await page
     .getByLabel("Conte um pouco mais")
     .fill("Gostaria de avaliar a pintura do para-choque.");
-  await page.getByLabel("(65) 99356-5910", { exact: true }).check();
+  await page.getByLabel("Outro contato", { exact: true }).check();
   await page.getByRole("button", { name: "Continuar no WhatsApp" }).click();
   const opened = await page.evaluate(
     () => (window as unknown as { openedUrl: string }).openedUrl,
@@ -76,12 +76,10 @@ test("direct contacts, metadata and verified Google Maps content are accurate", 
       "Olá! Gostaria de solicitar um orçamento para meu veículo. Posso enviar algumas fotos?",
     );
   }
-  await expect(page.locator(".work-item")).toHaveCount(1);
+  await expect(page.locator(".work-item")).toHaveCount(3);
   await expect(page.locator(".reviews-section")).toHaveCount(1);
   await expect(page.locator(".reviews-grid figure")).toHaveCount(0);
-  await expect(page.locator(".google-rating-card")).toHaveAccessibleName(
-    /4,9 de 5/,
-  );
+  await expect(page.locator(".google-rating")).toHaveAccessibleName(/4,9 de 5/);
   await expect(
     page.getByRole("link", {
       name: "Ver avaliações no Google",
@@ -94,6 +92,26 @@ test("direct contacts, metadata and verified Google Maps content are accurate", 
   await expect(page.locator(".location-layout")).toContainText(
     "Av. Rio Pirain, 335",
   );
+});
+
+test("service selection supports keyboard navigation and updates its contact link", async ({
+  page,
+}) => {
+  await page.goto("/#servicos");
+  const painting = page.getByRole("tab", { name: "Pintura automotiva" });
+  const detailing = page.getByRole("tab", { name: "Estética automotiva" });
+  await painting.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(detailing).toBeFocused();
+  await expect(detailing).toHaveAttribute("aria-selected", "true");
+  const panel = page.getByRole("tabpanel");
+  await expect(panel).toContainText("Estética automotiva");
+  const contact = new URL(
+    (await panel.getByRole("link").getAttribute("href"))!,
+  );
+  expect(contact.searchParams.get("text")).toContain("estética automotiva");
+  await page.keyboard.press("Home");
+  await expect(painting).toHaveAttribute("aria-selected", "true");
 });
 
 test("Google Maps photo opens with its description and closes with Escape", async ({

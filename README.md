@@ -1,6 +1,12 @@
-# Box22 — Pintura e Estética Automotiva
+﻿# Box22
 
-Site institucional em português do Brasil, com Next.js App Router, React, TypeScript e Tailwind CSS. Layout em preto e verde neon, tipografia condensada, recortes gráficos inspirados nas referências e contato por WhatsApp. Exportação estática, sem backend, banco de dados ou coleta de dados em servidor próprio.
+Site institucional da Box22 Pintura e Estética Automotiva, em Cuiabá. Desenvolvido com Next.js App Router, React e TypeScript, com exportação estática e orçamento por WhatsApp.
+
+## Identidade visual
+
+A página usa a logo circular original da empresa e sua paleta de vermelho, preto e branco. A composição segue a referência fornecida pelo usuário: tipografia central, títulos com escrita de marcador, recortes de papel e galeria fotográfica. Não há glows, contadores, números decorativos ou fotografias genéricas em uso na página.
+
+A logo foi obtida do perfil público [@box22br](https://www.instagram.com/box22br/) e corresponde à imagem enviada pelo usuário. O arquivo original é `public/images/box22-logo.jpg`. Não foi redesenhado.
 
 ## Desenvolvimento
 
@@ -14,71 +20,43 @@ npm run dev
 Abra `http://127.0.0.1:3000`.
 
 ```bash
-npm run build       # gera os arquivos estáticos em out/
-npm run typecheck   # verifica os tipos
-npx playwright install chromium
-npm run test:e2e    # navegação, contatos, orçamento, responsividade e axe
+npm run typecheck
+npm run test:e2e
+npm run build
 ```
 
-O diretório `out/` pode ser publicado em uma hospedagem de arquivos estáticos. O comando `next start` não é utilizado neste modo. `.openai/hosting.json` configura a publicação privada no Sites. Para outro domínio, atualize `site.url` em `src/content/site.ts` antes de gerar o build.
+Os testes Playwright cobrem navegação mobile, troca de serviços por teclado, contatos, orçamento, galeria, responsividade e acessibilidade automatizada. O build gera `out/`, que pode ser servido por uma hospedagem estática. `.openai/hosting.json` mantém a identidade e a configuração do site no Sites.
 
-## Conteúdo e manutenção
+## Conteúdo
 
-As informações editáveis ficam em **`src/content/site.ts`**:
+As informações editáveis estão em `src/content/site.ts`.
 
-- `site.contacts`: números com código do país e DDD, além do texto de exibição.
-- `site.defaultMessage`: mensagem inicial dos links diretos.
-- `site.instagram`: perfil oficial informado no briefing.
-- `site.logo`: caminho do arquivo original, por exemplo `/images/box22-logo.svg`. A versão atual utiliza o nome da empresa em texto como identificação provisória; não contém uma reprodução do logotipo original.
-- `site.hero`: foto do McLaren no estúdio, obtida do perfil público da Box22 no Google Maps a pedido do usuário. O arquivo WebP é local e a origem é informada no site.
-- `services`: somente os serviços confirmados, com imagem, descrição e texto alternativo. Ao incluir fotos reais aprovadas, altere `imageIsIllustrative` para `false` e revise os textos alternativos.
-- `works`: fotos reais autorizadas. Somente itens com `approved: true` aparecem. A galeria habilita filtros quando há trabalhos em mais de uma categoria e permite ampliar as fotos com teclado e fechamento por Escape.
-- `testimonials`: avaliações reais autorizadas. A seção aparece somente quando há avaliações aprovadas; não são usados clientes, notas ou depoimentos fictícios.
-- `site.address`, `city`, `state`, `regionServed`: localização conferida no perfil do Google Maps em 01/12/2026. `openingHours` continua vazio: não foi inferida a semana completa a partir do horário exibido para um único dia.
-- `site.maps` e `site.google`: link da empresa, nota pública 4,9/5, data da consulta e origem/data da fotografia. A nota é estática e precisa de nova consulta para atualização; não existe integração automática com a API do Google.
+* `site.logo`: logotipo original.
+* `site.contacts`: telefones, apresentação sem hífens e rótulos usados no formulário.
+* `site.address`, `city` e `state`: endereço conferido no perfil público do Google Maps.
+* `site.maps` e `site.google`: origem da nota pública, data da consulta e fotografia do Maps. A nota é estática e exige nova consulta para ser atualizada.
+* `services`: os dois serviços apresentados na página e no formulário.
+* `works`: fotografias reais da empresa, com crédito e fonte por imagem.
+* `testimonials`: permanece vazio. A visualização limitada do Maps não disponibilizou textos de avaliações; não foram criados depoimentos.
 
-Os arquivos de imagem ficam em `public/images/`. Prefira WebP ou AVIF, com dimensões adequadas. O banner social é `public/images/social.webp`; substitua-o junto com as imagens de apoio quando houver material oficial.
+A nota pública aparece apenas na seção de avaliações. Os números de telefone e do endereço são mantidos por sua utilidade. `openingHours` continua vazio, pois os horários semanais completos não foram confirmados.
 
-Exemplo de trabalho, **para preencher com um caso real e uma imagem autorizada**:
-
-```ts
-{
-  id: "identificador-do-trabalho",
-  title: "Título confirmado pela empresa",
-  category: "pintura", // ou "estetica"
-  image: "/images/foto-real.webp",
-  alt: "Descrição fiel do veículo e do serviço fotografado",
-  approved: true,
-}
-```
-
-O formulário reúne nome opcional, veículo, serviço e detalhes opcionais em uma mensagem. O cliente escolhe um dos dois números e continua no WhatsApp, onde precisa enviar a mensagem. Fotos são enviadas pelo próprio WhatsApp. O site não realiza envio automático nem armazena os campos.
-
-## Identidade e informações pendentes
-
-O Instagram exigiu login durante a consulta inicial; o logotipo original permanece pendente. As duas fotografias dos serviços continuam identificadas como **ilustrativas**. O destaque principal e a galeria usam a foto real do estúdio acessível no Google Maps.
-
-O Google Maps disponibilizou uma foto do estúdio, datada de setembro de 2021, e a nota 4,9. A visualização limitada não disponibilizou textos, autores ou quantidade de avaliações. A seção de confiança apresenta a nota consultada e o link para ler as avaliações no Maps. `testimonials` permanece vazio até que seja possível verificar os depoimentos reais. Nenhum depoimento foi criado.
-
-As credenciais **Certificado GYEON®** e **Aplicador autorizado 3M** foram fornecidas no briefing. Nenhuma durabilidade, especificação de produto, garantia, preço ou serviço adicional foi incluído. Os nomes GYEON e 3M são apresentados em texto, sem arquivos de marcas reconstruídos.
-
-## SEO e acessibilidade
-
-Título, descrição, canonical, Open Graph, Twitter Card, sitemap, robots, idioma pt-BR e dados estruturados estão configurados. Com endereço e município conferidos no Maps, os dados estruturados usam `AutomotiveBusiness` e incluem o endereço. `regionServed` alimenta a área atendida. O título e a descrição podem ser ajustados em `src/app/layout.tsx` com a região confirmada.
-
-O site inclui navegação por teclado, link para pular ao conteúdo, foco visível, labels no formulário, menus com estado acessível, textos alternativos, suporte à redução de movimento e contraste verificado com axe. Os testes automáticos não substituem uma auditoria manual completa.
+O formulário prepara uma mensagem com os dados informados e abre o contato escolhido no WhatsApp. O visitante precisa enviar a mensagem. O site não armazena campos nem realiza envio automático.
 
 ## Fotografias e fontes
 
-Foto real do McLaren: [perfil da Box22 no Google Maps](https://www.google.com/maps?cid=10612548424117371164&hl=pt-BR), consultado em 01/12/2026; foto exibida no perfil como setembro de 2021. Arquivo local: `public/images/box22-mclaren.webp`.
+Imagens reais encontradas em fontes públicas, utilizadas a pedido do usuário:
 
-Fotografias de apoio do [Unsplash](https://unsplash.com/license):
+* `box22-mclaren.webp`: McLaren amarelo no estúdio, publicado no [perfil da Box22 no Google Maps](https://www.google.com/maps?cid=10612548424117371164&hl=pt-BR). O Maps identifica a foto como setembro de 2021.
+* `box22-cuidado.webp`: veículos dentro do estúdio. Foto de Rogério Florentino para o Olhar Direto, na [reportagem sobre a Box22](https://www.olhardireto.com.br/conceito/noticias/estetica-automotiva-inova-com-pelicula-auto-regenerativa-para-proteger-lataria).
+* `box22-estudio.webp`: cuidado com o interior de um Mercedes. Foto de Rogério Florentino para o Olhar Direto, na [reportagem sobre a abertura da Box22](https://www.olhardireto.com.br/conceito/noticias/lava-jato-premium-oferece-estacionamento-para-barcos-vitrificacao-e-mais-em-cuiaba).
 
-- [Ferrari vermelha — imagem principal e compartilhamento](https://images.unsplash.com/photo-1614200187524-dc4b892acf16).
-- [Porsche preto — pintura](https://images.unsplash.com/photo-1503376780353-7e6692767b70).
-- [Cuidados com veículo — estética](https://images.unsplash.com/photo-1607860108855-64acf2078ed9).
-- [Esportivo vermelho — sobre](https://images.unsplash.com/photo-1507136566006-cfc505b114fc).
+As marcas d'água das fotos de reportagem foram preservadas. A galeria apresenta créditos e links para as fontes. As reportagens são históricas; não foram usadas para anunciar preços, duração, garantias ou horários atuais. O relato sobre os irmãos fundadores é baseado na reportagem sobre a abertura da empresa.
 
-`node scripts/download-assets.mjs` baixa novamente as versões WebP dessas imagens. Esse script é opcional; o site utiliza arquivos locais e não depende do Unsplash em tempo de execução.
+Fontes Barlow Condensed, Permanent Marker e Manrope distribuídas pelo Fontsource e hospedadas com o site. Ícones Lucide e ícone vetorial do WhatsApp.
 
-Fontes Barlow Condensed e Manrope distribuídas pelo Fontsource, hospedadas junto ao site. Ícones Lucide e ícone vetorial de contato.
+## Acessibilidade e SEO
+
+A página inclui foco visível, navegação por teclado, menu com Escape, abas de serviços com setas e Home/End, descrições de imagens, galeria ampliável com fechamento por Escape, redução de movimento e campos de formulário identificados.
+
+Metadata, canonical, Open Graph, Twitter Card, sitemap, robots, idioma pt-BR e dados estruturados `AutomotiveBusiness` estão configurados. Logo, endereço, contatos e perfis públicos alimentam os dados estruturados. O compartilhamento usa a fotografia real do McLaren.
