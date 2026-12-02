@@ -45,9 +45,9 @@ Importe o repositório [diegocoodes/box22](https://github.com/diegocoodes/box22)
 | Node.js | 24.x, definido em `package.json` |
 | Install Command | `npm ci` |
 | Build Command | `npm run build` |
-| Output Directory | `out` |
+| Output Directory | Padrão do Next.js; não habilitar override |
 
-O projeto usa `output: "export"` e imagens locais sem otimização no servidor. Não precisa de banco de dados, funções, chaves de API ou variáveis obrigatórias para publicar. Imagens, fontes e vídeos estão no repositório. `node_modules/`, `.next/`, `out/`, `.vercel/` e arquivos `.env` locais ficam fora do Git.
+O projeto usa `output: "export"` e imagens locais sem otimização no servidor. A integração Next.js da Vercel detecta a exportação e publica o conteúdo de `out/` automaticamente; não sobrescreva o Output Directory para evitar erros de manifest. Não precisa de banco de dados, funções, chaves de API ou variáveis obrigatórias para publicar. Imagens, fontes e vídeos estão no repositório. `node_modules/`, `.next/`, `out/`, `.vercel/` e arquivos `.env` locais ficam fora do Git.
 
 O domínio usado em canonical, Open Graph, sitemap, robots e dados estruturados é escolhido durante o build: `NEXT_PUBLIC_SITE_URL`, quando informado; depois `VERCEL_PROJECT_PRODUCTION_URL`; depois `VERCEL_URL`; e, fora da Vercel, o endereço anterior do Sites. Mantenha a exposição das variáveis de sistema da Vercel habilitada para a detecção automática. Para um domínio próprio, configure opcionalmente `NEXT_PUBLIC_SITE_URL=https://seu-dominio.com.br` e faça um novo deploy. O exemplo está em `.env.example`.
 
