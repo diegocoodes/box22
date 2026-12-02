@@ -2,13 +2,50 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { Maximize2, X } from "lucide-react";
-import { site, works, type Work } from "@/content/site";
+import { works, type Work } from "@/content/site";
 import { Eyebrow } from "./ui";
+import { InkText } from "./ink-type";
+import { MetalBackground } from "./metal-background";
+import { MotionText } from "./motion-text";
+
+const approvedWorks = works.filter((work) => work.approved);
+const carouselItems = approvedWorks.map((work) => ({ src: work.image, title: work.title, alt: work.alt, aspect: 3 / 4 }));
+
+function GalleryPreview() {
+  return (
+    <div className="liquid-carousel">
+      <div className="liquid-carousel-fallback">
+        <Image src={approvedWorks[0].image} alt={approvedWorks[0].alt} fill sizes="(max-width: 600px) 75vw, 360px" />
+      </div>
+    </div>
+  );
+}
+
+const GlassCarousel = dynamic(() => import("./ui/liquid-glass-carousel").then((module) => module.LiquidGlassCarousel), {
+  loading: () => <GalleryPreview />,
+  ssr: false,
+});
 
 export function Gallery() {
   const [selected, setSelected] = useState<Work | null>(null);
+  const [enhanced, setEnhanced] = useState(false);
+  const [active, setActive] = useState(0);
+  const section = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!section.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setEnhanced(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "300px" });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!selected) return;
@@ -27,26 +64,38 @@ export function Gallery() {
 
   return (
     <section
+      ref={section}
       id="trabalhos"
-      className="works-section"
+      className="works-section paper-section light-metal-section"
       aria-labelledby="works-title"
     >
+      <MetalBackground tone="light" />
       <div className="container gallery-heading">
         <Eyebrow>É aqui que acontece</Eyebrow>
         <h2 id="works-title">
-          DENTRO
+          <MotionText>DENTRO</MotionText>
           <br />
-          <span>DA OFICINA.</span>
+          <InkText>DA OFICINA.</InkText>
         </h2>
       </div>
       <div className="gallery-band">
-        <div className="container gallery-grid">
-          {works
-            .filter((work) => work.approved)
-            .map((work) => (
+        <div className="gallery-showcase">
+          <div className="gallery-carousel-frame">
+            {enhanced ? (
+              <GlassCarousel
+                items={carouselItems}
+                autoPlay={!selected}
+                onActiveChange={setActive}
+                onItemSelect={(index) => setSelected(approvedWorks[index])}
+              />
+            ) : <GalleryPreview />}
+          </div>
+          <div className="container gallery-thumbnails" aria-label="Ampliar fotos da oficina">
+            {approvedWorks.map((work, index) => (
               <figure className="gallery-figure" key={work.id}>
                 <button
                   className="work-item"
+                  data-active={index === active}
                   onClick={() => setSelected(work)}
                   aria-label={`Ampliar: ${work.title}`}
                 >
@@ -54,36 +103,28 @@ export function Gallery() {
                     src={work.image}
                     alt={work.alt}
                     fill
-                    sizes="(max-width: 700px) 88vw, 33vw"
+                    sizes="(max-width: 600px) 84px, 110px"
                   />
                   <span>
-                    {work.title}
+                    <span className="sr-only">{work.title}</span>
                     <Maximize2 size={17} aria-hidden="true" />
                   </span>
                 </button>
-                <figcaption>
-                  <a
-                    href={work.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {work.credit}
-                  </a>
-                </figcaption>
+                {work.credit && work.source && (
+                  <figcaption>
+                    <a
+                      href={work.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {work.credit}
+                    </a>
+                  </figcaption>
+                )}
               </figure>
             ))}
+          </div>
         </div>
-      </div>
-      <div className="container gallery-bottom">
-        <p>O estúdio, os carros e o trabalho de cada dia.</p>
-        <a
-          href={site.instagram}
-          className="text-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Mais no Instagram
-        </a>
       </div>
       <dialog
         ref={dialog}
@@ -112,14 +153,16 @@ export function Gallery() {
               />
             </div>
             <p>{selected.title}</p>
-            <a
-              className="photo-credit"
-              href={selected.source}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Foto: {selected.credit}
-            </a>
+            {selected.credit && selected.source && (
+              <a
+                className="photo-credit"
+                href={selected.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Foto: {selected.credit}
+              </a>
+            )}
           </div>
         )}
       </dialog>

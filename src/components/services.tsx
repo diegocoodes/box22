@@ -4,6 +4,9 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { services } from "@/content/site";
 import { Eyebrow, WhatsAppLink } from "./ui";
+import { WorkshopVideo } from "./workshop-video";
+import { MetalBackground } from "./metal-background";
+import { MotionText } from "./motion-text";
 
 export function Services() {
   const [selected, setSelected] = useState(0);
@@ -27,16 +30,17 @@ export function Services() {
   return (
     <section
       id="servicos"
-      className="section services-section"
+      className="section services-section dark-section"
       aria-labelledby="services-title"
     >
+      <MetalBackground />
       <div className="container">
         <div className="section-heading">
           <Eyebrow>O que fazemos</Eyebrow>
           <h2 id="services-title">
-            COR. BRILHO.
+            <MotionText>COR. BRILHO.</MotionText>
             <br />
-            <span>ACABAMENTO.</span>
+            <span><MotionText>ACABAMENTO.</MotionText></span>
           </h2>
         </div>
         <div className="service-layout">
@@ -72,13 +76,22 @@ export function Services() {
             aria-labelledby={`tab-${service.id}`}
             tabIndex={0}
           >
-            <div className="service-photo">
-              <Image
-                src={service.image}
-                alt={service.alt}
-                fill
-                sizes="(max-width: 700px) 100vw, 40vw"
-              />
+            <div className={`service-photo animated-border${service.video ? " service-video-frame" : ""}`}>
+              {service.video ? (
+                <WorkshopVideo
+                  src={service.video}
+                  poster={service.image}
+                  className="service-video"
+                  label={`vídeo de ${service.title.toLowerCase()}`}
+                />
+              ) : (
+                <Image
+                  src={service.image}
+                  alt={service.alt}
+                  fill
+                  sizes="(max-width: 700px) 100vw, 40vw"
+                />
+              )}
             </div>
             <div className="service-copy">
               <h3>{service.title}</h3>

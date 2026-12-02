@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/archivo-black/400.css";
+import "@fontsource/inter/latin-900.css";
 import "@fontsource/permanent-marker/400.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";

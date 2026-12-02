@@ -1,11 +1,17 @@
 ﻿import Image from "next/image";
-import { Instagram } from "lucide-react";
+import { ArrowUpRight, Instagram } from "lucide-react";
 import { Header } from "@/components/header";
+import { Hero } from "@/components/hero";
 import { Brand, Eyebrow, WhatsAppLink } from "@/components/ui";
 import { Gallery } from "@/components/gallery";
 import { QuoteForm } from "@/components/quote-form";
 import { Services } from "@/components/services";
 import { Reviews } from "@/components/reviews";
+import { WorkshopVideo } from "@/components/workshop-video";
+import { MetalBackground } from "@/components/metal-background";
+import { InkFilters, InkText } from "@/components/ink-type";
+import { MotionText } from "@/components/motion-text";
+import { SiteMotion } from "@/components/site-motion";
 import { site } from "@/content/site";
 
 export default function Home() {
@@ -30,92 +36,75 @@ export default function Home() {
 
   return (
     <>
+      <InkFilters />
+      <SiteMotion />
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
       <Header />
       <main id="conteudo">
-        <section id="inicio" className="hero" aria-labelledby="hero-title">
-          <div className="container">
-            <div className="hero-top">
-              <Eyebrow>Pintura e estética automotiva</Eyebrow>
-              <span>Cuiabá, Mato Grosso</span>
-            </div>
-            <div className="hero-composition">
-              <span className="hero-paint" aria-hidden="true" />
-              <h1 id="hero-title">
-                SEU CARRO.
-                <br />
-                SUA PRESENÇA.
-              </h1>
-              <span className="hero-handwriting" aria-hidden="true">
-                No capricho.
-              </span>
-            </div>
-            <div className="hero-bottom">
-              <div className="hero-intro">
-                <p>
-                  Cor, acabamento e atenção a cada superfície. A Box22 cuida da
-                  pintura e da estética do seu carro em Cuiabá.
-                </p>
-                <WhatsAppLink>Fale com a Box22</WhatsAppLink>
-              </div>
-              <a className="hero-photo" href="#trabalhos">
-                <Image
-                  src={site.hero.image}
-                  alt={site.hero.alt}
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(max-width: 600px) 100vw, 40vw"
-                />
-                <span>O trabalho de perto</span>
-              </a>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         <section
           id="sobre"
-          className="section about-section"
+          className="section about-section paper-section light-metal-section"
           aria-labelledby="about-title"
         >
+          <MetalBackground tone="light" />
           <div className="container about-layout">
-            <div className="about-art">
+            <div className="about-topline">
               <Eyebrow>A nossa oficina</Eyebrow>
-              <span className="about-loop" aria-hidden="true" />
-              <h2 id="about-title">
-                CUIDAR
-                <br />É O NOSSO
-                <br />
-                <span>OFÍCIO.</span>
-              </h2>
+              <span>Box22 · Cuiabá, MT</span>
             </div>
-            <div className="about-copy">
-              <p>
-                A Box22 nasceu da paixão dos irmãos Fabio e Eduardo Fontolan por
-                carros. Em Cuiabá, a oficina reúne pintura e estética automotiva
-                no mesmo espaço.
-              </p>
-              <p>
-                Antes de começar, a gente olha de perto. Entende o que o carro
-                precisa, conversa sobre o serviço e cuida do acabamento.
-              </p>
-              <div className="credentials" aria-label="Credenciais da Box22">
-                <p>
-                  <strong>
-                    GYEON<sup>®</sup>
-                  </strong>
-                  <span>Certificado GYEON</span>
-                </p>
-                <p>
-                  <strong>3M</strong>
-                  <span>Aplicador autorizado</span>
-                </p>
+            <div className="about-content">
+              <div className="about-video-frame">
+                <WorkshopVideo src={site.studio.video} poster={site.studio.poster} />
               </div>
-              <a className="text-link" href="#servicos">
-                Conheça os serviços
-              </a>
+              <div className="about-copy">
+                <h2 id="about-title" className="about-lead">
+                  <MotionText>Paixão por carros.</MotionText>
+                  <br />
+                  <InkText>Cuidado em cada detalhe.</InkText>
+                </h2>
+                <div className="about-description">
+                  <p>
+                    <strong>A Box22 nasceu da paixão</strong> dos irmãos Fabio e
+                    Eduardo Fontolan por carros. Em Cuiabá, a oficina reúne
+                    pintura e estética automotiva no mesmo espaço.
+                  </p>
+                  <p>
+                    <strong>Antes de começar, a gente olha de perto.</strong>{" "}
+                    Entende o que o carro precisa, conversa sobre o serviço e
+                    cuida do acabamento.
+                  </p>
+                </div>
+                <a className="text-link" href="#servicos">
+                  Conheça nossos serviços
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+                <div className="credentials" aria-label="Credenciais da Box22">
+                  <p>
+                    <Image
+                      className="credential-logo"
+                      src="/images/gyeon-logo.svg"
+                      alt="GYEON"
+                      width={136}
+                      height={46}
+                    />
+                    <span>Certificado GYEON</span>
+                  </p>
+                  <p>
+                    <Image
+                      className="credential-logo"
+                      src="/images/3m-logo.svg"
+                      alt="3M"
+                      width={87}
+                      height={46}
+                    />
+                    <span>Aplicador autorizado</span>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -126,18 +115,19 @@ export default function Home() {
 
         <section
           id="contato"
-          className="section contact-section"
+          className="section contact-section dark-section"
           aria-labelledby="contact-title"
         >
+          <MetalBackground />
           <div className="container contact-grid">
             <div className="contact-copy">
               <Eyebrow>Vamos conversar</Eyebrow>
               <h2 id="contact-title">
-                TRAZ
+                <MotionText>TRAZ</MotionText>
                 <br />
-                SEU
+                <MotionText>SEU</MotionText>
                 <br />
-                <span>CARRO.</span>
+                <span><MotionText>CARRO.</MotionText></span>
               </h2>
               <p>
                 Conte o que você precisa. Envie fotos na conversa pelo WhatsApp
@@ -183,7 +173,8 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="footer">
+      <footer className="footer paper-surface light-metal-section">
+        <MetalBackground tone="light" />
         <div className="container footer-inner">
           <Brand footer />
           <p>

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ChevronDown, LockKeyhole } from "lucide-react";
 import { services, site, whatsappUrl } from "@/content/site";
 import { WhatsAppIcon } from "./ui";
+import { MotionText } from "./motion-text";
 
 export function QuoteForm() {
   const [sent, setSent] = useState(false);
@@ -33,10 +34,10 @@ export function QuoteForm() {
   }
 
   return (
-    <form className="quote-form" onSubmit={submit}>
+    <form className="quote-form paper-surface animated-border" onSubmit={submit}>
       <div className="form-heading">
         <WhatsAppIcon />
-        <h3>Peça seu orçamento</h3>
+        <h3><MotionText>Peça seu orçamento</MotionText></h3>
       </div>
       <p className="form-intro">
         Preencha os detalhes para começar a conversa.
